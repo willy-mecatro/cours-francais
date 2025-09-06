@@ -9,6 +9,7 @@
   --vert:#059669;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',sans-serif;color:var(--noir);background:#fafafa}
 a{color:var(--bleu);text-decoration:none}
 img{max-width:100%;display:block}
@@ -22,17 +23,20 @@ img{max-width:100%;display:block}
 /* Header */
 header{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--bleu) 0%, var(--bleu) 33.33%, var(--blanc) 33.33%, var(--blanc) 66.66%, var(--rouge) 66.66%)}
 header .bar{background:rgba(255,255,255,.95);backdrop-filter:saturate(150%) blur(6px)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:12px}
 .flag{width:30px;height:20px;border:1px solid #e5e7eb;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .brand h1{font-size:18px;margin:0;color:var(--bleu)}
 .navlinks{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:600;box-shadow:0 6px 18px rgba(11,60,103,.12);transition:transform .08s ease, box-shadow .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;font-weight:600;box-shadow:0 6px 18px rgba(11,60,103,.12);transition:transform .08s ease, box-shadow .2s;min-height:44px}
 .btn-primary{background:var(--bleu);color:#fff}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,60,103,.16)}
 .btn-outline{border:2px solid var(--bleu);color:var(--bleu);background:#fff}
 .btn-dark{background:#111827}
 .btn-white{background:#fff}
+
+/* Burger */
+.burger{display:none;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer}
 
 /* Hero */
 .hero{background:linear-gradient(180deg,#ffffff, #f5f7fb);border-bottom:1px solid #e5e7eb}
@@ -42,10 +46,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 .badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
 .badge{background:var(--bleu-clair);color:var(--bleu);padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px}
 .eiffel{width:100%;height:280px}
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:clamp(14px, 3.5vw, 18px);box-shadow:0 8px 30px rgba(0,0,0,.06)}
 
 section{padding:54px 0}
-h3{font-size:28px;color:var(--bleu);margin:0 0 14px}
+h3{font-size:clamp(20px, 4.5vw, 28px);color:var(--bleu);margin:0 0 14px}
 .grid{display:grid;gap:20px}
 @media(min-width:800px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}}
 
@@ -55,7 +59,7 @@ h3{font-size:28px;color:var(--bleu);margin:0 0 14px}
 /* Lessons / accordions */
 details{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px}
 details+details{margin-top:12px}
-summary{cursor:pointer;font-weight:700;color:var(--bleu)}
+summary{cursor:pointer;font-weight:700;color:var(--bleu);padding:10px 0;font-size:clamp(16px,4.5vw,18px)}
 .lesson{padding:8px 2px 2px 2px;color:var(--gris)}
 .ex{background:#f9fafb;border:1px dashed #d1d5db;border-radius:12px;padding:12px;margin:10px 0}
 .ex label{display:block;margin:8px 0 4px}
@@ -76,3 +80,43 @@ footer a{color:#e5e7eb}
 @media(min-width:800px){.footer-grid{grid-template-columns:1fr 1fr}}
 .footer-inner{padding:26px 0}
 .small{font-size:14px;color:#94a3b8}
+
+/* WhatsApp floating */
+.whats-float{
+  position:fixed; right:16px; bottom:16px; width:56px; height:56px;
+  border-radius:50%; background:#25D366; color:#fff; display:flex;
+  align-items:center; justify-content:center; font-size:26px;
+  box-shadow:0 12px 28px rgba(0,0,0,.18); text-decoration:none;
+}
+
+/* Mobile tweaks */
+@media (max-width: 760px){
+  nav{gap:10px}
+  .brand h1{font-size:16px}
+  .burger{display:block}
+  .navlinks{
+    position:absolute; left:0; right:0; top:60px;
+    background:#fff; border-top:1px solid #e5e7eb;
+    display:none; flex-direction:column; padding:10px 16px; gap:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:10px 8px}
+  .btn{width:100%; justify-content:center}
+
+  .hero-wrap{grid-template-columns:1fr; gap:18px; padding:32px 0}
+  .hero h2{font-size:clamp(22px, 6vw, 34px)}
+  .hero p{font-size:clamp(14px, 4.2vw, 18px)}
+  .eiffel{height:220px}
+
+  .grid{grid-template-columns:1fr !important}
+  section{padding:34px 0}
+
+  .cta .inner{flex-direction:column; align-items:flex-start; gap:12px}
+  .btn-dark, .btn-white{width:100%}
+
+  .footer-grid{grid-template-columns:1fr !important}
+}
+@media (min-width: 900px){
+  .whats-float{display:none}
+}
